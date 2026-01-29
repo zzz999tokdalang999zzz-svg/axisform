@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login Error Display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        #messageBox {
+            min-height: 20px;
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .alert-danger {
+            background: #dc3545 !important;
+            color: white !important;
+            border: 3px solid #c82333;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+        }
+        .alert-success {
+            background: #28a745 !important;
+            color: white !important;
+            border: 3px solid #1e7e34;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+        }
+        button {
+            padding: 12px 30px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .btn-error {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-clear {
+            background: #6c757d;
+            color: white;
+        }
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #2196f3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Hiển Thị Thông Báo</h1>
+        
+        <div id="messageBox"></div>
+        
+        <div>
+            <button class="btn-error" onclick="showError()">Hiển thị lỗi ❌</button>
+            <button class="btn-success" onclick="showSuccess()">Hiển thị thành công ✅</button>
+            <button class="btn-clear" onclick="clearMessage()">Xóa thông báo</button>
+        </div>
+        
+        <div class="info-box">
+            <strong>📋 Hướng dẫn test:</strong>
+            <ol>
+                <li>Click nút "Hiển thị lỗi" → Phải thấy hộp đỏ</li>
+                <li>Click nút "Hiển thị thành công" → Phải thấy hộp xanh</li>
+                <li>Mở Console (F12) để xem log</li>
+                <li>Nếu không thấy gì → Có vấn đề với CSS/JS</li>
+            </ol>
+        </div>
+        
+        <div class="info-box" style="margin-top: 10px; background: #fff3cd; border-left-color: #ffc107;">
+            <strong>🔧 Debug Info:</strong>
+            <div id="debugInfo" style="font-family: monospace; font-size: 12px; margin-top: 10px;"></div>
+        </div>
+    </div>
+
+    <script>
+        function showError() {
+            console.log('🔴 Showing error message...');
+            const errorHTML = `
+                <div class="alert alert-danger">
+                    <strong style="font-size: 18px;">✗ Email hoặc mật khẩu không chính xác</strong>
+                    <div style="margin-top: 5px; font-size: 13px; opacity: 0.9;">Vui lòng kiểm tra lại thông tin đăng nhập</div>
+                </div>
+            `;
+            document.getElementById('messageBox').innerHTML = errorHTML;
+            document.getElementById('messageBox').style.display = 'block';
+            
+            updateDebugInfo('ERROR', errorHTML);
+            console.log('✅ Error message displayed');
+        }
+        
+        function showSuccess() {
+            console.log('🟢 Showing success message...');
+            const successHTML = `
+                <div class="alert alert-success">
+                    <strong style="font-size: 18px;">✓ Đăng nhập thành công!</strong>
+                    <div style="margin-top: 5px; font-size: 13px; opacity: 0.9;">Đang chuyển hướng...</div>
+                </div>
+            `;
+            document.getElementById('messageBox').innerHTML = successHTML;
+            document.getElementById('messageBox').style.display = 'block';
+            
+            updateDebugInfo('SUCCESS', successHTML);
+            console.log('✅ Success message displayed');
+        }
+        
+        function clearMessage() {
+            console.log('🗑️ Clearing message...');
+            document.getElementById('messageBox').innerHTML = '';
+            updateDebugInfo('CLEARED', 'innerHTML = ""');
+            console.log('✅ Message cleared');
+        }
+        
+        function updateDebugInfo(type, html) {
+            const timestamp = new Date().toLocaleTimeString();
+            const debugDiv = document.getElementById('debugInfo');
+            const messageBox = document.getElementById('messageBox');
+            
+            debugDiv.innerHTML = `
+                <strong>Last Action:</strong> ${type}<br>
+                <strong>Time:</strong> ${timestamp}<br>
+                <strong>Display:</strong> ${window.getComputedStyle(messageBox).display}<br>
+                <strong>Visibility:</strong> ${window.getComputedStyle(messageBox).visibility}<br>
+                <strong>Opacity:</strong> ${window.getComputedStyle(messageBox).opacity}<br>
+                <strong>HTML Length:</strong> ${messageBox.innerHTML.length} chars
+            `;
+        }
+        
+        // Initial debug info
+        updateDebugInfo('LOADED', 'Page loaded');
+    </script>
+</body>
+</html>

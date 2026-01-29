@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Placeholder Images</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .canvas-container {
+            margin: 20px 0;
+        }
+        canvas {
+            border: 2px solid #333;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tạo Placeholder Images cho Website</h1>
+    <p>Click vào các nút bên dưới để tải xuống hình ảnh placeholder</p>
+
+    <div class="canvas-container">
+        <h3>Banner Images (1200x500)</h3>
+        <canvas id="banner1" width="1200" height="500"></canvas>
+        <button onclick="downloadCanvas('banner1', 'banner1.jpg')">Download Banner 1</button>
+        
+        <canvas id="banner2" width="1200" height="500"></canvas>
+        <button onclick="downloadCanvas('banner2', 'banner2.jpg')">Download Banner 2</button>
+        
+        <canvas id="banner3" width="1200" height="500"></canvas>
+        <button onclick="downloadCanvas('banner3', 'banner3.jpg')">Download Banner 3</button>
+    </div>
+
+    <div class="canvas-container">
+        <h3>Room Images (600x400)</h3>
+        <canvas id="living-room" width="600" height="400"></canvas>
+        <button onclick="downloadCanvas('living-room', 'living-room.jpg')">Download Living Room</button>
+        
+        <canvas id="bedroom" width="600" height="400"></canvas>
+        <button onclick="downloadCanvas('bedroom', 'bedroom.jpg')">Download Bedroom</button>
+        
+        <canvas id="dining" width="600" height="400"></canvas>
+        <button onclick="downloadCanvas('dining', 'dining.jpg')">Download Dining</button>
+        
+        <canvas id="office" width="600" height="400"></canvas>
+        <button onclick="downloadCanvas('office', 'office.jpg')">Download Office</button>
+    </div>
+
+    <script>
+        // Create banner images
+        function createBanner(canvasId, color, text) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, color);
+            gradient.addColorStop(1, adjustColor(color, -30));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 60px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+            
+            // Subtitle
+            ctx.font = '30px Arial';
+            ctx.fillText('Nội thất cao cấp', canvas.width / 2, canvas.height / 2 + 60);
+        }
+
+        // Create room images
+        function createRoom(canvasId, color, text) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, color);
+            gradient.addColorStop(1, adjustColor(color, -40));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+        }
+
+        // Helper function to adjust color brightness
+        function adjustColor(color, amount) {
+            const num = parseInt(color.replace('#', ''), 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+        }
+
+        // Download canvas as image
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+        }
+
+        // Initialize all images
+        createBanner('banner1', '#8d6e63', 'Nội thất hiện đại');
+        createBanner('banner2', '#5d4037', 'Phong cách tối giản');
+        createBanner('banner3', '#6d4c41', 'Chất lượng cao cấp');
+        
+        createRoom('living-room', '#2196F3', 'Phòng khách');
+        createRoom('bedroom', '#9C27B0', 'Phòng ngủ');
+        createRoom('dining', '#FF9800', 'Phòng ăn');
+        createRoom('office', '#4CAF50', 'Phòng làm việc');
+    </script>
+</body>
+</html>

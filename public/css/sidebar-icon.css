@@ -1,0 +1,637 @@
+/* Vertical Icon Sidebar - Expandable on hover with smooth animations */
+
+.sidebar {
+    position: fixed !important;
+    top: 20px !important;
+    left: 0 !important;
+    height: calc(100% - 40px) !important;
+    width: 70px !important; /* collapsed width */
+    background: #ede6d8 !important;
+    border-radius: 0 10px 10px 0 !important;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.08) !important;
+    overflow: visible !important;
+    z-index: 1000 !important;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.sidebar:hover:not(.sidebar-locked) {
+    width: 260px !important; /* expanded width */
+    box-shadow: 6px 0 30px rgba(0,0,0,0.12) !important;
+}
+
+/* Locked state: sidebar STAYS EXPANDED and cannot collapse */
+.sidebar.sidebar-locked,
+.sidebar.sidebar-locked:hover,
+.sidebar.sidebar-locked:focus,
+.sidebar.sidebar-locked:active,
+body .sidebar.sidebar-locked:hover {
+    width: 260px !important; /* KEEP EXPANDED */
+    min-width: 260px !important;
+    max-width: 260px !important;
+    pointer-events: auto !important;
+    transition: none !important;
+}
+
+/* Force logo to stay EXPANDED when locked */
+.sidebar.sidebar-locked .sidebar-logo,
+.sidebar.sidebar-locked:hover .sidebar-logo,
+body .sidebar.sidebar-locked:hover .sidebar-logo {
+    justify-content: flex-start !important;
+    padding-left: 15px !important;
+}
+
+/* Force logo text to SHOW when locked */
+.sidebar.sidebar-locked .sidebar-logo-text,
+.sidebar.sidebar-locked:hover .sidebar-logo-text,
+body .sidebar.sidebar-locked:hover .sidebar-logo-text {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Force menu items to stay EXPANDED when locked */
+.sidebar.sidebar-locked .sidebar-menu-item,
+.sidebar.sidebar-locked:hover .sidebar-menu-item,
+body .sidebar.sidebar-locked:hover .sidebar-menu-item {
+    justify-content: flex-start !important;
+    padding: 12px 15px !important;
+    gap: 14px !important;
+}
+
+/* Force menu item labels to SHOW when locked */
+.sidebar.sidebar-locked .sidebar-menu-item span:not(.badge-count),
+.sidebar.sidebar-locked:hover .sidebar-menu-item span:not(.badge-count),
+body .sidebar.sidebar-locked:hover .sidebar-menu-item span:not(.badge-count) {
+    opacity: 1 !important;
+    max-width: 200px !important;
+    width: auto !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+    overflow: visible !important;
+    display: inline-block !important;
+    visibility: visible !important;
+}
+
+/* Sidebar stays expanded when locked - no visual indicator needed */
+
+/* Add a divider line */
+.sidebar::before {
+    content: '' !important;
+    position: absolute !important;
+    right: 0 !important;
+    top: 10% !important;
+    bottom: 10% !important;
+    width: 1px !important;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.05) 20%, rgba(0,0,0,0.05) 80%, transparent 100%) !important;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar:hover:not(.sidebar-locked)::before {
+    opacity: 0 !important;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 0 !important;
+}
+
+.sidebar-logo {
+    padding: 18px 10px !important;
+    margin-bottom: 8px !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding-left: 15px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar:not(:hover) .sidebar-logo {
+    justify-content: center !important;
+    padding-left: 10px !important;
+}
+
+.sidebar-logo img {
+    max-width: 36px !important;
+    min-width: 36px !important;
+    filter: none !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar-logo-text {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #333 !important;
+    white-space: nowrap !important;
+    opacity: 0 !important;
+    transform: translateX(-10px) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    pointer-events: none !important;
+}
+
+.sidebar:hover:not(.sidebar-locked) .sidebar-logo-text {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+}
+
+.sidebar-menu {
+    padding: 6px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+}
+
+.sidebar-menu-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 12px 15px !important;
+    margin: 2px 10px !important;
+    border-radius: 12px !important;
+    gap: 14px !important;
+    border-left: none !important;
+    color: #555 !important;
+    text-decoration: none !important;
+    position: relative !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: visible !important;
+    background: transparent !important;
+}
+
+.sidebar:not(:hover) .sidebar-menu-item {
+    justify-content: center !important;
+    padding: 12px 15px !important;
+    gap: 0 !important;
+}
+
+.sidebar-menu-item i,
+.sidebar-menu-item .sidebar-icon {
+    font-size: 20px !important;
+    line-height: 1 !important;
+    flex-shrink: 0 !important;
+    color: currentColor !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: inline-block !important;
+    width: 20px !important;
+    height: 20px !important;
+    text-align: center !important;
+}
+
+/* SVG specific styles */
+.sidebar-menu-item .sidebar-icon {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar-menu-item:hover .sidebar-icon,
+.sidebar-menu-item.active .sidebar-icon {
+    transform: scale(1.1) !important;
+}
+
+.sidebar-menu-item.active .sidebar-icon {
+    filter: drop-shadow(0 2px 4px rgba(41, 128, 185, 0.3)) !important;
+}
+
+/* Show the label text when sidebar is expanded */
+.sidebar-menu-item span:not(.badge-count) {
+    white-space: nowrap !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    opacity: 0 !important;
+    max-width: 0 !important;
+    transform: translateX(-10px) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+
+.sidebar:hover:not(.sidebar-locked) .sidebar-menu-item span:not(.badge-count) {
+    opacity: 1 !important;
+    max-width: 200px !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+}
+
+/* Hide tooltips when sidebar is expanded */
+.sidebar:hover:not(.sidebar-locked) .sidebar-menu-item::after,
+.sidebar:hover:not(.sidebar-locked) .sidebar-menu-item::before {
+    display: none !important;
+}
+
+/* Keep tooltips visible when sidebar is locked */
+.sidebar.sidebar-locked .sidebar-menu-item::after,
+.sidebar.sidebar-locked .sidebar-menu-item::before {
+    display: block !important;
+}
+
+/* Tooltip bubble - DISABLED */
+.sidebar:not(:hover) .sidebar-menu-item::after {
+    display: none !important;
+}
+
+.sidebar:not(:hover) .sidebar-menu-item::before {
+    display: none !important;
+}
+
+.sidebar:not(:hover) .sidebar-menu-item:hover::after,
+.sidebar:not(:hover) .sidebar-menu-item:focus::after {
+    display: none !important;
+}
+
+.sidebar:not(:hover) .sidebar-menu-item:hover::before,
+.sidebar:not(:hover) .sidebar-menu-item:focus::before {
+    display: none !important;
+}
+
+/* Tooltip flips: when there's not enough space below, show tooltip above */
+.sidebar-menu-item.tooltip-top::after {
+    left: calc(100% + 12px) !important;
+    top: auto !important;
+    bottom: 50% !important;
+    transform: translateY(50%) scale(1) !important;
+}
+
+.sidebar-menu-item.tooltip-top::before {
+    left: calc(100% + 6px) !important;
+    top: auto !important;
+    bottom: 50% !important;
+    transform: translateY(50%) rotate(45deg) scale(1) !important;
+}
+
+/* Panels that open when clicking the helper icons (search, cart, user) */
+.sidebar-panel {
+    position: fixed !important;
+    /* JS will set left and top explicitly - no default positioning */
+    min-width: 360px !important;
+    max-width: 420px !important;
+    background: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(248,250,252,0.98) 100%) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.1) !important;
+    padding: 24px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 1100 !important;
+    backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255,255,255,0.8) !important;
+    transform: translateY(-10px) !important;
+}
+
+.sidebar-panel.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+}
+
+/* Panel header styling */
+.sidebar-panel > div:first-child {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #1a202c !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 12px !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+/* Search form - position relative cho button absolute */
+.sidebar-panel form {
+    position: relative !important;
+    margin-top: 16px !important;
+}
+
+/* Search input inside panel - padding bên phải để chừa chỗ cho button */
+.sidebar-panel .search-input {
+    width: 100% !important;
+    padding: 14px 60px 14px 20px !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 50px !important;
+    font-size: 15px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    background: #fff !important;
+}
+
+.sidebar-panel .search-input:focus {
+    outline: none !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12) !important;
+}
+
+.sidebar-panel .search-input::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Search button - absolute position bên trong input */
+.sidebar-panel .search-btn {
+    position: absolute !important;
+    right: 4px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-size: 18px !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.sidebar-panel .search-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    transform: translateY(-50%) scale(1.05) !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+}
+
+.sidebar-panel .search-btn:active {
+    transform: translateY(-50%) scale(0.98) !important;
+}
+
+/* Links inside panel */
+.sidebar-panel a {
+    display: inline-block !important;
+    padding: 10px 16px !important;
+    color: #3b82f6 !important;
+    text-decoration: none !important;
+    border-radius: 8px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+}
+
+.sidebar-panel a:hover {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #2563eb !important;
+    transform: translateX(4px) !important;
+}
+
+/* Text inside panel */
+.sidebar-panel > div:not(:first-child) {
+    font-size: 14px !important;
+    color: #475569 !important;
+    line-height: 1.6 !important;
+}
+
+/* Overlay for mobile drawer and panels */
+.sidebar-overlay {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0,0,0,0.4) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity .18s ease !important;
+    z-index: 1050 !important;
+}
+.sidebar-overlay.open {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Mobile drawer behavior: full-screen panel on small screens */
+@media (max-width: 768px) {
+    .sidebar-panel {
+        left: 0 !important;
+        right: 0 !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        transform: translateX(-100%) !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 18px !important;
+        overflow-y: auto !important;
+    }
+
+    .sidebar-panel.open {
+        transform: translateX(0) !important;
+        opacity: 1 !important;
+    }
+}
+
+/* Small variations to anchor panel near the clicked icon vertically (JS will update top) */
+.sidebar-panel.right { left: 70px !important; }
+.sidebar-panel.left { left: auto !important; right: calc(100% + 12px) !important; }
+
+.sidebar-menu-item:hover,
+.sidebar-menu-item:focus {
+    background: transparent !important;
+    color: #2c3e50 !important;
+    transform: translateX(2px) !important;
+}
+
+.sidebar-menu-item.active {
+    background: transparent !important;
+    color: #2980b9 !important;
+    box-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+.sidebar-menu-item.active i {
+    color: #2980b9 !important;
+}
+
+/* Badge count for cart */
+.sidebar-menu-item .badge-count {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%) !important;
+    color: white !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    padding: 2px 6px !important;
+    border-radius: 10px !important;
+    min-width: 18px !important;
+    text-align: center !important;
+    box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar:hover:not(.sidebar-locked) .sidebar-menu-item .badge-count {
+    right: auto !important;
+    left: calc(100% - 25px) !important;
+}
+
+/* Main content adjusts when sidebar expands */
+.main-content {
+    margin-left: 70px !important;
+    width: calc(100% - 70px) !important;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* When sidebar is hovered (expanded) AND not locked, adjust main content */
+body:has(.sidebar:hover:not(.sidebar-locked)) .main-content {
+    margin-left: 260px !important;
+    width: calc(100% - 260px) !important;
+}
+
+/* When sidebar is LOCKED (stays expanded), adjust main content */
+body:has(.sidebar.sidebar-locked) .main-content {
+    margin-left: 260px !important;
+    width: calc(100% - 260px) !important;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%) !important;
+        width: 280px !important;
+        max-width: 85vw !important;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.2) !important;
+    }
+    
+    .sidebar.active {
+        transform: translateX(0) !important;
+    }
+    
+    /* Always show labels on mobile when sidebar is open */
+    .sidebar.active .sidebar-menu-item span {
+        opacity: 1 !important;
+        transform: translateX(0) !important;
+        pointer-events: auto !important;
+        position: relative !important;
+        left: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    
+    .sidebar.active .sidebar-logo-text {
+        opacity: 1 !important;
+        transform: translateX(0) !important;
+        pointer-events: auto !important;
+    }
+    
+    .sidebar.active .sidebar-menu-item {
+        justify-content: flex-start !important;
+        padding: 14px 16px !important;
+        min-height: 50px !important;
+    }
+    
+    .sidebar-menu-item i {
+        font-size: 22px !important;
+        min-width: 28px !important;
+    }
+    
+    /* Hide tooltips on mobile */
+    .sidebar-menu-item::after,
+    .sidebar-menu-item::before {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+    
+    body:has(.sidebar:hover) .main-content,
+    body:has(.sidebar.sidebar-locked) .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Mobile menu overlay */
+    .sidebar.active::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: -1;
+    }
+
+    /* Larger touch targets on mobile */
+    .sidebar-icon-btn,
+    .sidebar-menu-item {
+        min-height: 50px !important;
+        padding: 14px !important;
+    }
+
+    /* Logo adjustments */
+    .sidebar-logo {
+        padding: 16px !important;
+    }
+
+    .sidebar-logo img {
+        width: 42px !important;
+        height: 42px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 260px !important;
+        max-width: 80vw !important;
+    }
+
+    .sidebar-menu-item {
+        padding: 12px 14px !important;
+        min-height: 48px !important;
+    }
+
+    .sidebar-menu-item span {
+        font-size: 14px !important;
+    }
+}
+
+/* ========================================
+   ULTIMATE LOCK OVERRIDE - HIGHEST PRIORITY
+   Sidebar STAYS EXPANDED when locked (cannot collapse)
+   ======================================== */
+html body .sidebar.sidebar-locked,
+html body .sidebar.sidebar-locked:hover,
+html body .sidebar.sidebar-locked:focus {
+    width: 260px !important; /* STAY EXPANDED */
+    min-width: 260px !important;
+    max-width: 260px !important;
+}
+
+html body .sidebar.sidebar-locked .sidebar-logo-text,
+html body .sidebar.sidebar-locked:hover .sidebar-logo-text {
+    opacity: 1 !important;
+    display: block !important;
+    visibility: visible !important;
+    transform: translateX(0) !important;
+}
+
+html body .sidebar.sidebar-locked .sidebar-menu-item span:not(.badge-count),
+html body .sidebar.sidebar-locked:hover .sidebar-menu-item span:not(.badge-count) {
+    opacity: 1 !important;
+    display: inline-block !important;
+    visibility: visible !important;
+    width: auto !important;
+    max-width: 200px !important;
+    transform: translateX(0) !important;
+}
+
+html body .sidebar.sidebar-locked .sidebar-menu-item,
+html body .sidebar.sidebar-locked:hover .sidebar-menu-item {
+    justify-content: flex-start !important;
+    gap: 14px !important;
+}
+
+html body .sidebar.sidebar-locked .sidebar-logo,
+html body .sidebar.sidebar-locked:hover .sidebar-logo {
+    justify-content: flex-start !important;
+    padding-left: 15px !important;
+}

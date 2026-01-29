@@ -1,0 +1,747 @@
+@extends('layouts.admin')
+
+@section('title', 'Quản Lý Sản Phẩm - Admin')
+
+@section('content')
+
+@include('admin.partials.breadcrumb', ['items' => [
+    ['label' => 'Quản lý sản phẩm']
+]])
+
+<div class="admin-header">
+    <h1 class="admin-title">📦 Quản Lý Sản Phẩm</h1>
+</div>
+
+@if(session('success'))
+
+<div class="alert alert-success">        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">@section('content')@section('content')
+
+    ✅ {{ session('success') }}
+
+</div>            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+
+@endif
+
+        </svg><div class="admin-header"><div class="admin-header">
+
+<div class="card">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">        Quay về Dashboard
+
+        <div>
+
+            <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 4px;">Danh sách sản phẩm</h2>    </a>    <h1 class="admin-title">📦 Quản Lý Sản Phẩm</h1>    <h1 class="admin-title">📦 Quản Lý Sản Phẩm</h1>
+
+            <p style="color: var(--text-muted); font-size: 14px;">Tổng: {{ $products->total() }} sản phẩm</p>
+
+        </div></div>
+
+        <div style="display: flex; gap: 12px;">
+
+            <a href="{{ route('admin.products.archived') }}" class="btn btn-secondary">    <a href="{{ url('/admin') }}" class="back-link">    <a href="{{ url('/admin') }}" class="back-link">
+
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+
+                    <path d="M12.643 15C13.979 15 15 13.845 15 12.5V5H1v7.5C1 13.845 2.021 15 3.357 15h9.286zM5.5 7h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1zM.8 1a.8.8 0 0 0-.8.8V3a.8.8 0 0 0 .8.8h14.4A.8.8 0 0 0 16 3V1.8a.8.8 0 0 0-.8-.8H.8z"/>@if(session('success'))
+
+                </svg>
+
+                Sản phẩm đã xóa<div class="alert alert-success">        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+
+                @php
+
+                    $archivedCount = \App\Models\Product::onlyTrashed()->count();    ✅ {{ session('success') }}
+
+                @endphp
+
+                @if($archivedCount > 0)</div>            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>            <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/>
+
+                    <span style="background: var(--primary); color: var(--bg-dark); padding: 2px 8px; border-radius: 10px; font-size: 12px; margin-left: 4px;">{{ $archivedCount }}</span>
+
+                @endif@endif
+
+            </a>
+
+            <a href="{{ route('products.create') }}" class="btn btn-primary">        </svg>        </svg>
+
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+
+                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/><div class="card">
+
+                </svg>
+
+                Thêm sản phẩm mới    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">        Quay về Dashboard        Quay về Dashboard
+
+            </a>
+
+        </div>        <div>
+
+    </div>
+
+            <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 4px;">Danh sách sản phẩm</h2>    </a>    </a>
+
+    <div class="table-container">
+
+        <table>            <p style="color: var(--text-muted); font-size: 14px;">Tổng: {{ $products->total() }} sản phẩm</p>
+
+            <thead>
+
+                <tr>        </div></div></div>
+
+                    <th style="width: 80px;">Ảnh</th>
+
+                    <th>Tên sản phẩm</th>        <div style="display: flex; gap: 12px;">
+
+                    <th style="width: 120px;">Loại</th>
+
+                    <th style="width: 120px;">Thương hiệu</th>            <a href="{{ route('admin.products.archived') }}" class="btn btn-secondary">
+
+                    <th style="width: 120px;">Giá</th>
+
+                    <th style="width: 100px;">Tồn kho</th>                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+
+                    <th style="width: 120px;">Hiển thị</th>
+
+                    <th style="width: 200px; text-align: center;">Thao tác</th>                    <path d="M12.643 15C13.979 15 15 13.845 15 12.5V5H1v7.5C1 13.845 2.021 15 3.357 15h9.286zM5.5 7h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1zM.8 1a.8.8 0 0 0-.8.8V3a.8.8 0 0 0 .8.8h14.4A.8.8 0 0 0 16 3V1.8a.8.8 0 0 0-.8-.8H.8z"/>@if(session('success'))@if(session('success'))
+
+                </tr>
+
+            </thead>                </svg>
+
+            <tbody>
+
+                @forelse($products as $product)                Sản phẩm đã xóa<div class="alert alert-success"><div class="alert alert-success">
+
+                    <tr>
+
+                        <td>            </a>
+
+                            @php
+
+                                $imageUrl = get_product_image_url($product->anh_sanpham, 'thumbnail');            <a href="{{ route('products.create') }}" class="btn btn-primary">    ✅ {{ session('success') }}    {{ session('success') }}
+
+                            @endphp
+
+                            <img src="{{ $imageUrl }}" alt="{{ $product->ten_sanpham }}" class="product-image" loading="lazy" width="60" height="60">                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+
+                        </td>
+
+                        <td>                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/></div></div>
+
+                            <div style="font-weight: 600;">{{ $product->ten_sanpham }}</div>
+
+                            <div style="color: var(--text-muted); font-size: 13px;">ID: #{{ $product->id }}</div>                </svg>
+
+                        </td>
+
+                        <td>                Thêm sản phẩm mới@endif@endif
+
+                            <span class="badge badge-secondary">{{ $product->loai_sanpham }}</span>
+
+                        </td>            </a>
+
+                        <td>
+
+                            <span class="badge badge-secondary">{{ $product->thuong_hieu }}</span>        </div>
+
+                        </td>
+
+                        <td>    </div>
+
+                            <strong style="color: var(--primary);">{{ number_format($product->gia, 0, ',', '.') }}₫</strong>
+
+                        </td><div class="card"><div class="card">
+
+                        <td>
+
+                            @if($product->so_luong == 0)    <div class="table-container">
+
+                                <span class="badge badge-danger">Hết hàng</span>
+
+                            @elseif($product->so_luong <= 5)        <table>    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+
+                                <span class="badge badge-warning">{{ $product->so_luong }}</span>
+
+                            @else            <thead>
+
+                                <span class="badge badge-success">{{ $product->so_luong }}</span>
+
+                            @endif                <tr>        <div>        <div>
+
+                        </td>
+
+                        <td>                    <th style="width: 80px;">Ảnh</th>
+
+                            @if($product->loai_hien_thi == 'ban_chay')
+
+                                <span class="badge badge-warning">🔥 Bán chạy</span>                    <th>Tên sản phẩm</th>            <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 4px;">Danh sách sản phẩm</h2>            <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 4px;">Danh sách sản phẩm</h2>
+
+                            @elseif($product->loai_hien_thi == 'goi_y')
+
+                                <span class="badge badge-info">💡 Gợi ý</span>                    <th style="width: 120px;">Loại</th>
+
+                            @else
+
+                                <span class="badge badge-primary">⭐ Cả hai</span>                    <th style="width: 120px;">Thương hiệu</th>            <p style="color: var(--text-muted); font-size: 14px;">Tổng: {{ $products->total() }} sản phẩm</p>            <p style="color: var(--text-muted); font-size: 14px;">Tổng: {{ $products->total() }} sản phẩm</p>
+
+                            @endif
+
+                        </td>                    <th style="width: 120px;">Giá</th>
+
+                        <td>
+
+                            <div style="display: flex; gap: 8px; justify-content: center;">                    <th style="width: 100px;">Tồn kho</th>        </div>        </div>
+
+                                <a href="{{ route('products.edit', $product->id) }}" class="btn btn-secondary btn-sm">
+
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">                    <th style="width: 120px;">Hiển thị</th>
+
+                                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+
+                                    </svg>                    <th style="width: 200px; text-align: center;">Thao tác</th>        <div style="display: flex; gap: 12px;">        <div style="display: flex; gap: 12px;">
+
+                                    Sửa
+
+                                </a>                </tr>
+
+                                <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+
+                                    @csrf            </thead>            <a href="{{ route('admin.products.archived') }}" class="btn btn-secondary">            <a href="{{ route('admin.products.archived') }}" class="btn btn-secondary">
+
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-danger btn-sm">            <tbody>
+
+                                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+
+                                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>                @forelse($products as $product)                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+
+                                            <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+
+                                        </svg>                    <tr>
+
+                                        Xóa
+
+                                    </button>                        <td>                    <path d="M12.643 15C13.979 15 15 13.845 15 12.5V5H1v7.5C1 13.845 2.021 15 3.357 15h9.286zM5.5 7h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1zM.8 1a.8.8 0 0 0-.8.8V3a.8.8 0 0 0 .8.8h14.4A.8.8 0 0 0 16 3V1.8a.8.8 0 0 0-.8-.8H.8z"/>                    <path d="M12.643 15C13.979 15 15 13.845 15 12.5V5H1v7.5C1 13.845 2.021 15 3.357 15h9.286zM5.5 7h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1zM.8 1a.8.8 0 0 0-.8.8V3a.8.8 0 0 0 .8.8h14.4A.8.8 0 0 0 16 3V1.8a.8.8 0 0 0-.8-.8H.8z"/>
+
+                                </form>
+
+                            </div>                            @php
+
+                        </td>
+
+                    </tr>                                $imageUrl = get_product_image_url($product->anh_sanpham, 'thumbnail');                </svg>                </svg>
+
+                @empty
+
+                    <tr>                            @endphp
+
+                        <td colspan="8" style="text-align: center; padding: 60px 20px;">
+
+                            <svg width="64" height="64" fill="var(--text-muted)" viewBox="0 0 16 16" style="opacity: 0.3; margin-bottom: 16px;">                            <img src="{{ $imageUrl }}" alt="{{ $product->ten_sanpham }}" class="product-image" loading="lazy" width="60" height="60">                Sản phẩm đã xóa                Sản phẩm đã xóa
+
+                                <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5z"/>
+
+                            </svg>                        </td>
+
+                            <div style="color: var(--text-muted); font-size: 16px;">Chưa có sản phẩm nào</div>
+
+                            <div style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Hãy thêm sản phẩm mới để bắt đầu</div>                        <td>                @php            </a>
+
+                        </td>
+
+                    </tr>                            <div style="font-weight: 600;">{{ $product->ten_sanpham }}</div>
+
+                @endforelse
+
+            </tbody>                            <div style="color: var(--text-muted); font-size: 13px;">ID: #{{ $product->id }}</div>                    $archivedCount = \App\Models\Product::onlyTrashed()->count();            <a href="{{ route('products.create') }}" class="btn btn-primary">
+
+        </table>
+
+    </div>                        </td>
+
+
+
+    <div class="pagination-container">                        <td>                @endphp                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+
+        {{ $products->links() }}
+
+    </div>                            <span class="badge badge-secondary">{{ $product->loai_sanpham }}</span>
+
+</div>
+
+@endsection                        </td>                @if($archivedCount > 0)                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+
+
+                        <td>
+
+                            <span class="badge badge-secondary">{{ $product->thuong_hieu }}</span>                    <span style="background: var(--primary); color: var(--bg-dark); padding: 2px 8px; border-radius: 10px; font-size: 12px; margin-left: 4px;">{{ $archivedCount }}</span>                </svg>
+
+                        </td>
+
+                        <td>                @endif                Thêm sản phẩm mới
+
+                            <strong style="color: var(--primary);">{{ number_format($product->gia, 0, ',', '.') }}₫</strong>
+
+                        </td>            </a>            </a>
+
+                        <td>
+
+                            @if($product->so_luong == 0)            <a href="{{ route('products.create') }}" class="btn btn-primary">        </div>
+
+                                <span class="badge badge-danger">Hết hàng</span>
+
+                            @elseif($product->so_luong <= 5)                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">    </div>
+
+                                <span class="badge badge-warning">{{ $product->so_luong }}</span>
+
+                            @else                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+
+                                <span class="badge badge-success">{{ $product->so_luong }}</span>
+
+                            @endif                </svg><div class="table-container">
+
+                        </td>
+
+                        <td>                Thêm sản phẩm mới    <table>
+
+                            @if($product->loai_hien_thi == 'ban_chay')
+
+                                <span class="badge badge-warning">🔥 Bán chạy</span>            </a>        <thead>
+
+                            @elseif($product->loai_hien_thi == 'goi_y')
+
+                                <span class="badge badge-info">💡 Gợi ý</span>        </div>            <tr>
+
+                            @else
+
+                                <span class="badge badge-primary">⭐ Cả hai</span>    </div>                <th style="width: 80px;">Ảnh</th>
+
+                            @endif
+
+                        </td>                <th>Tên sản phẩm</th>
+
+                        <td>
+
+                            <div style="display: flex; gap: 8px; justify-content: center;">    <div class="table-container">                <th style="width: 120px;">Loại</th>
+
+                                <a href="{{ route('products.edit', $product->id) }}" class="btn btn-secondary btn-sm">
+
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">        <table>                <th style="width: 120px;">Thương hiệu</th>
+
+                                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+
+                                    </svg>            <thead>                <th style="width: 120px;">Giá</th>
+
+                                    Sửa
+
+                                </a>                <tr>                <th style="width: 100px;">Tồn kho</th>
+
+                                <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+
+                                    @csrf                    <th style="width: 80px;">Ảnh</th>                <th style="width: 120px;">Hiển thị</th>
+
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-danger btn-sm">                    <th>Tên sản phẩm</th>                <th style="width: 200px; text-align: center;">Thao tác</th>
+
+                                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+
+                                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>                    <th style="width: 120px;">Loại</th>            </tr>
+
+                                            <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+
+                                        </svg>                    <th style="width: 120px;">Thương hiệu</th>        </thead>
+
+                                        Xóa
+
+                                    </button>                    <th style="width: 120px;">Giá</th>        <tbody>
+
+                                </form>
+
+                            </div>                    <th style="width: 100px;">Tồn kho</th>            display: flex;
+
+                        </td>
+
+                    </tr>                    <th style="width: 120px;">Hiển thị</th>            justify-content: space-between;
+
+                @empty
+
+                    <tr>                    <th style="width: 200px; text-align: center;">Thao tác</th>            align-items: center;
+
+                        <td colspan="8" style="text-align: center; padding: 60px 20px;">
+
+                            <svg width="64" height="64" fill="var(--text-muted)" viewBox="0 0 16 16" style="opacity: 0.3; margin-bottom: 16px;">                </tr>        }
+
+                                <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5z"/>
+
+                            </svg>            </thead>
+
+                            <div style="color: var(--text-muted); font-size: 16px;">Chưa có sản phẩm nào</div>
+
+                            <div style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Hãy thêm sản phẩm mới để bắt đầu</div>            <tbody>        .admin-title {
+
+                        </td>
+
+                    </tr>                @forelse($products as $product)            font-size: 28px;
+
+                @endforelse
+
+            </tbody>                    <tr>            font-weight: 700;
+
+        </table>
+
+    </div>                        <td>            color: #333;
+
+
+
+    <div class="pagination-container">                            @php        }
+
+        {{ $products->links() }}
+
+    </div>                                $imageUrl = get_product_image_url($product->anh_sanpham, 'thumbnail');
+
+</div>
+
+@endsection                            @endphp        .btn-add {
+
+
+                            <img src="{{ $imageUrl }}" alt="{{ $product->ten_sanpham }}" class="product-image">            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+                        </td>            color: white;
+
+                        <td>            border: none;
+
+                            <div style="font-weight: 600;">{{ $product->ten_sanpham }}</div>            padding: 12px 24px;
+
+                            <div style="color: var(--text-muted); font-size: 13px;">ID: #{{ $product->id }}</div>            border-radius: 8px;
+
+                        </td>            font-size: 14px;
+
+                        <td>            font-weight: 600;
+
+                            <span class="badge badge-secondary">{{ $product->loai_sanpham }}</span>            cursor: pointer;
+
+                        </td>            text-decoration: none;
+
+                        <td>            display: inline-flex;
+
+                            <span class="badge badge-secondary">{{ $product->thuong_hieu }}</span>            align-items: center;
+
+                        </td>            gap: 8px;
+
+                        <td>            transition: all 0.3s;
+
+                            <strong style="color: var(--primary);">{{ number_format($product->gia, 0, ',', '.') }}₫</strong>        }
+
+                        </td>
+
+                        <td>        .btn-add:hover {
+
+                            @if($product->so_luong == 0)            transform: translateY(-2px);
+
+                                <span class="badge badge-danger">Hết hàng</span>            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+
+                            @elseif($product->so_luong <= 5)        }
+
+                                <span class="badge badge-warning">{{ $product->so_luong }}</span>
+
+                            @else        .products-table {
+
+                                <span class="badge badge-success">{{ $product->so_luong }}</span>            background: white;
+
+                            @endif            border-radius: 12px;
+
+                        </td>            overflow: hidden;
+
+                        <td>            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+                            @if($product->loai_hien_thi == 'ban_chay')        }
+
+                                <span class="badge badge-warning">🔥 Bán chạy</span>
+
+                            @elseif($product->loai_hien_thi == 'goi_y')        table {
+
+                                <span class="badge badge-info">💡 Gợi ý</span>            width: 100%;
+
+                            @else            border-collapse: collapse;
+
+                                <span class="badge badge-primary">⭐ Cả hai</span>        }
+
+                            @endif
+
+                        </td>        thead {
+
+                        <td>            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+                            <div style="display: flex; gap: 8px; justify-content: center;">            color: white;
+
+                                <a href="{{ route('products.edit', $product->id) }}" class="btn btn-secondary btn-sm">        }
+
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+
+                                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>        th {
+
+                                    </svg>            padding: 16px;
+
+                                    Sửa            text-align: left;
+
+                                </a>            font-weight: 600;
+
+                                <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">            font-size: 14px;
+
+                                    @csrf        }
+
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-danger btn-sm">        td {
+
+                                        <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">            padding: 16px;
+
+                                            <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>            border-bottom: 1px solid #f0f0f0;
+
+                                            <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>            font-size: 14px;
+
+                                        </svg>        }
+
+                                        Xóa
+
+                                    </button>        tr:hover {
+
+                                </form>            background: #f8f9fa;
+
+                            </div>        }
+
+                        </td>
+
+                    </tr>        .product-image {
+
+                @empty            width: 60px;
+
+                    <tr>            height: 60px;
+
+                        <td colspan="8" style="text-align: center; padding: 60px 20px;">            object-fit: cover;
+
+                            <svg width="64" height="64" fill="var(--text-muted)" viewBox="0 0 16 16" style="opacity: 0.3; margin-bottom: 16px;">            border-radius: 8px;
+
+                                <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5z"/>        }
+
+                            </svg>
+
+                            <div style="color: var(--text-muted); font-size: 16px;">Chưa có sản phẩm nào</div>        .product-name {
+
+                            <div style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">Hãy thêm sản phẩm mới để bắt đầu</div>            font-weight: 600;
+
+                        </td>            color: #333;
+
+                    </tr>            max-width: 300px;
+
+                @endforelse            overflow: hidden;
+
+            </tbody>            text-overflow: ellipsis;
+
+        </table>            white-space: nowrap;
+
+    </div>        }
+
+
+
+    <div class="pagination-container">        .badge {
+
+        {{ $products->links() }}            display: inline-block;
+
+    </div>            padding: 4px 12px;
+
+</div>            border-radius: 12px;
+
+@endsection            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-edit {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #45a049;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #da190b;
+        }
+
+        .pagination {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        @if(session('success'))
+            <div class="alert alert-success">
+                ✅ {{ session('success') }}
+            </div>
+        @endif
+
+        <div class="admin-header">
+            <h1 class="admin-title">Quản Lý Sản Phẩm</h1>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <a href="{{ route('admin.products.archived') }}" class="btn-add" style="background: linear-gradient(135deg, #ef5350 0%, #e53935 100%);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    Sản phẩm đã xóa
+                    @php
+                        $archivedCount = \App\Models\Product::onlyTrashed()->count();
+                    @endphp
+                    @if($archivedCount > 0)
+                        <span style="background: rgba(255,255,255,0.3); padding: 2px 8px; border-radius: 10px; font-size: 12px;">({{ $archivedCount }})</span>
+                    @endif
+                </a>
+                <a href="{{ route('products.create') }}" class="btn-add">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Thêm sản phẩm mới
+                </a>
+            </div>
+        </div>
+
+        <div class="products-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Loại</th>
+                        <th>Thương hiệu</th>
+                        <th>Giá</th>
+                        <th>Tồn kho</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($products as $product)
+                        <tr>
+                            <td>#{{ $product->id }}</td>
+                            <td>
+                                @if($product->anh_sanpham && file_exists(public_path('img/products/' . $product->anh_sanpham)))
+                                    <img src="{{ asset('img/products/' . $product->anh_sanpham) }}" alt="{{ $product->ten_sanpham }}" class="product-image">
+                                @else
+                                    <img src="{{ asset('img/image-1.jpg') }}" alt="{{ $product->ten_sanpham }}" class="product-image">
+                                @endif
+                            </td>
+                            <td>
+                                <div class="product-name" title="{{ $product->ten_sanpham }}">
+                                    {{ $product->ten_sanpham }}
+                                </div>
+                            </td>
+                            <td>{{ $product->loai_sanpham }}</td>
+                            <td>{{ $product->thuong_hieu }}</td>
+                            <td><strong>{{ number_format($product->gia, 0, ',', '.') }}₫</strong></td>
+                            <td>
+                                @if($product->so_luong == 0)
+                                    <span class="badge badge-danger">Hết hàng</span>
+                                @elseif($product->so_luong <= 5)
+                                    <span class="badge badge-warning">{{ $product->so_luong }}</span>
+                                @else
+                                    <span class="badge badge-success">{{ $product->so_luong }}</span>
+                                @endif
+                            </td>
+                            <td>
+                                @if($product->loai_hien_thi == 'ban_chay')
+                                    <span class="badge" style="background: #ffe5b4; color: #856404;">Bán chạy</span>
+                                @elseif($product->loai_hien_thi == 'goi_y')
+                                    <span class="badge" style="background: #d1ecf1; color: #0c5460;">Gợi ý</span>
+                                @else
+                                    <span class="badge" style="background: #e7e7ff; color: #3f3f99;">Cả hai</span>
+                                @endif
+                            </td>
+                            <td>
+                                <div class="actions">
+                                    <a href="{{ route('products.edit', $product->id) }}" class="btn btn-edit">Sửa</a>
+                                    <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-delete">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 40px; color: #999;">
+                                Chưa có sản phẩm nào. Hãy thêm sản phẩm mới!
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            {{ $products->links() }}
+        </div>
+    </div>
+
+    @include('footer')
+</body>
+</html>

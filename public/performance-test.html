@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Test - Axis & Form</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .metric-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+        .metric-card.good { border-color: #10b981; background: #ecfdf5; }
+        .metric-card.warning { border-color: #f59e0b; background: #fffbeb; }
+        .metric-card.bad { border-color: #ef4444; background: #fef2f2; }
+        .metric-label {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .metric-unit {
+            font-size: 16px;
+            color: #64748b;
+            margin-left: 4px;
+        }
+        .metric-description {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        .btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .info-box {
+            background: #eff6ff;
+            border: 2px solid #3b82f6;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .info-box h3 {
+            color: #1e40af;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .info-box ul {
+            margin-left: 20px;
+            color: #1e3a8a;
+        }
+        .info-box li {
+            margin-bottom: 4px;
+        }
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            border: 8px solid;
+        }
+        .score-circle.good { background: #ecfdf5; border-color: #10b981; color: #10b981; }
+        .score-circle.warning { background: #fffbeb; border-color: #f59e0b; color: #f59e0b; }
+        .score-circle.bad { background: #fef2f2; border-color: #ef4444; color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Performance Metrics</h1>
+        <p class="subtitle">Đo lường hiệu suất website realtime</p>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div id="overall-score" class="score-circle">
+                <div id="score-value">--</div>
+            </div>
+            <h3 style="color: #64748b;">Overall Performance Score</h3>
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric-card" id="fcp-card">
+                <div class="metric-label">First Contentful Paint</div>
+                <div class="metric-value">
+                    <span id="fcp">--</span>
+                    <span class="metric-unit">ms</span>
+                </div>
+                <div class="metric-description">Thời gian hiển thị nội dung đầu tiên</div>
+            </div>
+
+            <div class="metric-card" id="lcp-card">
+                <div class="metric-label">Largest Contentful Paint</div>
+                <div class="metric-value">
+                    <span id="lcp">--</span>
+                    <span class="metric-unit">ms</span>
+                </div>
+                <div class="metric-description">Thời gian load nội dung chính</div>
+            </div>
+
+            <div class="metric-card" id="cls-card">
+                <div class="metric-label">Cumulative Layout Shift</div>
+                <div class="metric-value">
+                    <span id="cls">--</span>
+                </div>
+                <div class="metric-description">Độ ổn định layout</div>
+            </div>
+
+            <div class="metric-card" id="fid-card">
+                <div class="metric-label">First Input Delay</div>
+                <div class="metric-value">
+                    <span id="fid">--</span>
+                    <span class="metric-unit">ms</span>
+                </div>
+                <div class="metric-description">Thời gian phản hồi tương tác đầu tiên</div>
+            </div>
+
+            <div class="metric-card" id="ttfb-card">
+                <div class="metric-label">Time to First Byte</div>
+                <div class="metric-value">
+                    <span id="ttfb">--</span>
+                    <span class="metric-unit">ms</span>
+                </div>
+                <div class="metric-description">Thời gian server response</div>
+            </div>
+
+            <div class="metric-card" id="dom-card">
+                <div class="metric-label">DOM Content Loaded</div>
+                <div class="metric-value">
+                    <span id="dom">--</span>
+                    <span class="metric-unit">ms</span>
+                </div>
+                <div class="metric-description">Thời gian parse HTML</div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <button class="btn" onclick="runTest()" id="test-btn">
+                🔄 Chạy Test
+            </button>
+            <button class="btn" onclick="location.reload()">
+                ↻ Refresh Page
+            </button>
+            <button class="btn" onclick="window.open('https://pagespeed.web.dev/', '_blank')">
+                📊 PageSpeed Insights
+            </button>
+        </div>
+
+        <div class="info-box">
+            <h3>📋 Chuẩn Performance:</h3>
+            <ul>
+                <li><strong>FCP</strong>: < 1800ms (Good), < 3000ms (Needs Improvement)</li>
+                <li><strong>LCP</strong>: < 2500ms (Good), < 4000ms (Needs Improvement)</li>
+                <li><strong>CLS</strong>: < 0.1 (Good), < 0.25 (Needs Improvement)</li>
+                <li><strong>FID</strong>: < 100ms (Good), < 300ms (Needs Improvement)</li>
+                <li><strong>TTFB</strong>: < 800ms (Good), < 1800ms (Needs Improvement)</li>
+            </ul>
+        </div>
+
+        <div class="info-box" style="background: #f0fdf4; border-color: #10b981;">
+            <h3>✅ Tối ưu đã áp dụng:</h3>
+            <ul style="color: #065f46;">
+                <li>Preconnect & DNS Prefetch</li>
+                <li>Async CSS/JS loading</li>
+                <li>Image lazy loading + Cloudinary optimization</li>
+                <li>Gzip compression</li>
+                <li>Browser caching (1 year for images)</li>
+                <li>Laravel route & config cache</li>
+                <li>Critical CSS inline</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Automatically run test on page load
+        window.addEventListener('load', function() {
+            setTimeout(runTest, 100);
+        });
+
+        function runTest() {
+            const btn = document.getElementById('test-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loading"></span>Đang đo...';
+
+            // Get Navigation Timing API data
+            const perfData = performance.getEntriesByType('navigation')[0];
+            const paintEntries = performance.getEntriesByType('paint');
+
+            // Time to First Byte
+            const ttfb = Math.round(perfData.responseStart - perfData.requestStart);
+            updateMetric('ttfb', ttfb, 800, 1800);
+
+            // DOM Content Loaded
+            const domContentLoaded = Math.round(perfData.domContentLoadedEventEnd - perfData.fetchStart);
+            updateMetric('dom', domContentLoaded, 1500, 3000);
+
+            // First Contentful Paint
+            const fcpEntry = paintEntries.find(entry => entry.name === 'first-contentful-paint');
+            if (fcpEntry) {
+                const fcp = Math.round(fcpEntry.startTime);
+                updateMetric('fcp', fcp, 1800, 3000);
+            }
+
+            // Use Web Vitals library if available, otherwise estimate
+            if (typeof PerformanceObserver !== 'undefined') {
+                // Largest Contentful Paint
+                try {
+                    new PerformanceObserver((list) => {
+                        const entries = list.getEntries();
+                        const lastEntry = entries[entries.length - 1];
+                        const lcp = Math.round(lastEntry.renderTime || lastEntry.loadTime);
+                        updateMetric('lcp', lcp, 2500, 4000);
+                    }).observe({type: 'largest-contentful-paint', buffered: true});
+                } catch(e) {
+                    updateMetric('lcp', 'N/A');
+                }
+
+                // Cumulative Layout Shift
+                try {
+                    let clsValue = 0;
+                    new PerformanceObserver((list) => {
+                        for (const entry of list.getEntries()) {
+                            if (!entry.hadRecentInput) {
+                                clsValue += entry.value;
+                            }
+                        }
+                        updateMetric('cls', clsValue.toFixed(3), 0.1, 0.25);
+                    }).observe({type: 'layout-shift', buffered: true});
+                } catch(e) {
+                    updateMetric('cls', 'N/A');
+                }
+
+                // First Input Delay
+                try {
+                    new PerformanceObserver((list) => {
+                        const firstInput = list.getEntries()[0];
+                        const fid = Math.round(firstInput.processingStart - firstInput.startTime);
+                        updateMetric('fid', fid, 100, 300);
+                    }).observe({type: 'first-input', buffered: true});
+                } catch(e) {
+                    // FID may not be available yet
+                    setTimeout(() => {
+                        if (document.getElementById('fid').textContent === '--') {
+                            updateMetric('fid', '< 100', 100, 300, true);
+                        }
+                    }, 2000);
+                }
+            }
+
+            // Calculate overall score
+            setTimeout(() => {
+                calculateOverallScore();
+                btn.disabled = false;
+                btn.innerHTML = '🔄 Chạy Test';
+            }, 2000);
+        }
+
+        function updateMetric(id, value, goodThreshold, needsImprovementThreshold, isGood = false) {
+            const element = document.getElementById(id);
+            const card = document.getElementById(id + '-card');
+            
+            element.textContent = value;
+            
+            if (isGood || value < goodThreshold) {
+                card.className = 'metric-card good';
+            } else if (value < needsImprovementThreshold) {
+                card.className = 'metric-card warning';
+            } else {
+                card.className = 'metric-card bad';
+            }
+        }
+
+        function calculateOverallScore() {
+            const cards = document.querySelectorAll('.metric-card');
+            let goodCount = 0;
+            let totalCount = 0;
+
+            cards.forEach(card => {
+                totalCount++;
+                if (card.classList.contains('good')) {
+                    goodCount++;
+                }
+            });
+
+            const score = Math.round((goodCount / totalCount) * 100);
+            const scoreElement = document.getElementById('score-value');
+            const scoreCircle = document.getElementById('overall-score');
+            
+            scoreElement.textContent = score;
+            
+            if (score >= 90) {
+                scoreCircle.className = 'score-circle good';
+            } else if (score >= 50) {
+                scoreCircle.className = 'score-circle warning';
+            } else {
+                scoreCircle.className = 'score-circle bad';
+            }
+        }
+    </script>
+</body>
+</html>

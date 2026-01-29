@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "name": "Hà Nội",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Ba Đình",
+        "wards": ["Phúc Tân", "Trúc Bạch", "Cống Vị", "Nguyễn Du", "Liễu Giai", "Quán Thánh", "Võ Thị Sáu", "Kim Mã"]
+      },
+      {
+        "id": 2,
+        "name": "Hoàn Kiếm",
+        "wards": ["Hàng Bài", "Hàng Gai", "Hàng Bồng", "Hàng Mành", "Hàng Đào", "Chương Dương", "Tràng Tiền", "Đống Đa"]
+      },
+      {
+        "id": 3,
+        "name": "Tây Hồ",
+        "wards": ["Quảng An", "Phúc Tân", "Bạch Đằng", "Tứ Liên"]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "TP. Hồ Chí Minh",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Quận 1",
+        "wards": ["Bến Nghé", "Bến Thành", "Cần Thơ", "Cầu Kho", "Cầu Ông Lãnh", "Đa Kao", "Nguyễn Huệ", "Tân Định"]
+      },
+      {
+        "id": 2,
+        "name": "Quận 2",
+        "wards": ["An Khánh", "An Lợi Đông", "Bình An", "Bình Khánh", "Cát Lái", "Thạnh Mỹ Lợi", "Thủ Thiêm"]
+      },
+      {
+        "id": 3,
+        "name": "Quận 3",
+        "wards": ["Võ Thị Sáu", "Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5", "Phường 6"]
+      },
+      {
+        "id": 4,
+        "name": "Quận 4",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5", "Phường 6"]
+      },
+      {
+        "id": 5,
+        "name": "Quận 5",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5", "Phường 6"]
+      },
+      {
+        "id": 6,
+        "name": "Quận 6",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 7,
+        "name": "Quận 7",
+        "wards": ["Bình Thuận", "Phú Mỹ", "Tân Hưng", "Tân Kiểng", "Tân Phong", "Tân Quy"]
+      },
+      {
+        "id": 8,
+        "name": "Quận 8",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5", "Phường 6"]
+      },
+      {
+        "id": 9,
+        "name": "Quận 9",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 10,
+        "name": "Quận 10",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 11,
+        "name": "Quận 11",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 12,
+        "name": "Quận 12",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 13,
+        "name": "Bình Tân",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 14,
+        "name": "Bình Thạnh",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 15,
+        "name": "Gò Vấp",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 16,
+        "name": "Phú Nhuận",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4"]
+      },
+      {
+        "id": 17,
+        "name": "Tân Bình",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 18,
+        "name": "Tân Phú",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Đà Nẵng",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Hải Châu",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 2,
+        "name": "Thanh Khê",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4", "Phường 5"]
+      },
+      {
+        "id": 3,
+        "name": "Sơn Trà",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4"]
+      },
+      {
+        "id": 4,
+        "name": "Ngũ Hành Sơn",
+        "wards": ["Phường 1", "Phường 2", "Phường 3"]
+      },
+      {
+        "id": 5,
+        "name": "Liên Chiểu",
+        "wards": ["Phường 1", "Phường 2", "Phường 3"]
+      },
+      {
+        "id": 6,
+        "name": "Cẩm Lệ",
+        "wards": ["Phường 1", "Phường 2", "Phường 3"]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Hải Phòng",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Hồng Bàng",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4"]
+      },
+      {
+        "id": 2,
+        "name": "Ngô Quyền",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4"]
+      },
+      {
+        "id": 3,
+        "name": "Lê Chân",
+        "wards": ["Phường 1", "Phường 2", "Phường 3"]
+      },
+      {
+        "id": 4,
+        "name": "Kiến An",
+        "wards": ["Phường 1", "Phường 2", "Phường 3"]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Cần Thơ",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Ninh Kiều",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 4"]
+      },
+      {
+        "id": 2,
+        "name": "Bình Thủy",
+        "wards": ["Phường 1", "Phường 2", "Phường 3"]
+      },
+      {
+        "id": 3,
+        "name": "Cái Răng",
+        "wards": ["Phường 1", "Phường 2", "Phường 3"]
+      },
+      {
+        "id": 4,
+        "name": "Ô Môn",
+        "wards": ["Phường 1", "Phường 2"]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Bắc Ninh",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Bắc Ninh",
+        "wards": ["Phường 1", "Phường 2", "Phường 3"]
+      },
+      {
+        "id": 2,
+        "name": "Từ Sơn",
+        "wards": ["Phường 1", "Phường 2"]
+      },
+      {
+        "id": 3,
+        "name": "Yên Phong",
+        "wards": ["Phường 1", "Phường 2"]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Hà Giang",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Hà Giang",
+        "wards": ["Phường 1", "Phường 2"]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Bắc Kạn",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Bắc Kạn",
+        "wards": ["Phường 1"]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Tuyên Quang",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Tuyên Quang",
+        "wards": ["Phường 1"]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Lào Cai",
+    "districts": [
+      {
+        "id": 1,
+        "name": "Lào Cai",
+        "wards": ["Phường 1"]
+      }
+    ]
+  }
+]
